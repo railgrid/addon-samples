@@ -12,15 +12,10 @@ High-craft sample add-ons for [Railgrid](https://github.com/railgrid/railgrid), 
 
 Each add-on lives in its own self-contained directory at `addons/<name>/` with its own `go.mod`, `Dockerfile`, CRDs (`*.samples.railgrid.ai`), embedded skills, and Vue 3 console UI (`portal/`). There is intentionally **no** root `go.work`, `go.mod`, or `package.json`, so importing any single add-on into a Railgrid development sandbox never pulls in unrelated sibling modules.
 
-Each add-on also has a matching path-filtered GitHub Actions workflow at `.github/workflows/build-<name>.yaml` that:
-- Runs only when `addons/<name>/**` or `.github/workflows/build-<name>.yaml` changes (or on `<name>/v*` tags / manual dispatch).
-- Verifies generated code, runs `go vet`, unit tests (with Postgres 17 for database/backend add-ons), portal tests/build, and `go build`.
-- Publishes container images to `ghcr.io/<owner>/<repo>/<name>/addon` tagged `sha-<commit>` and `latest` (matching Railgrid's subpath package naming on both this repository and forks).
-
 ### Spawn an Add-on Project in Railgrid
 
 1. **Fork or import `railgrid/addon-samples`** into your Railgrid workspace.
-2. When importing in the Railgrid Console, **monorepo discovery** detects each `addons/<name>` directory automatically and pre-configures its subpath (`addons/<name>`) and workflow (`.github/workflows/build-<name>.yaml`).
+2. When importing in the Railgrid Console, **monorepo discovery** detects each `addons/<name>` directory automatically and pre-configures its subpath (`addons/<name>`).
 3. **Select the matching template** from the catalog below (`addon`, `addon-database`, or `addon-backend`). *(Discovery currently defaults Go projects to `application`, so be sure to choose the add-on template listed for the sample.)*
 4. Iterate live inside your workspace sandbox with full KRM CRDs, Postgres RLS (where applicable), RBAC-gated verbs/MCP tools, and Console pages.
 
