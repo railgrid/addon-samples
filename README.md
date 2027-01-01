@@ -21,6 +21,12 @@ Each add-on lives in its own self-contained directory at `addons/<name>/` with i
 
 ---
 
+## Conformance & Quality
+
+Every sample add-on in this monorepo follows the 5-Gate Railgrid-Native Porting Standard documented in [`CONFORMANCE.md`](CONFORMANCE.md) — covering hybrid per-route archetype selection, `@portal/portalkit` mapping, executable `railgridConformance.test.ts` assertions, shell-first review, and side-by-side Console parity. Contributor and AI-agent rules (including links to upstream `railgrid/railgrid` guidance) live in [`AGENTS.md`](AGENTS.md).
+
+---
+
 ## Add-on Catalog
 
 | Add-on | Template | API Group | Railgrid Integrations | What it does |
