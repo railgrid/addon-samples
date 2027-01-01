@@ -1120,7 +1120,8 @@ const rulerTicks = computed(() => {
 })
 
 const sequenceBars = computed(() => {
-  const total = Math.max(1, activeComposition.value?.durationInFrames || 1)
+  const total = activeComposition.value?.durationInFrames ?? 0
+  if (total <= 0) return []
   return bridgeSequences.value.map((seq, idx) => {
     const start = Math.max(0, Math.min(seq.from, total))
     const dur = Math.max(1, Math.min(seq.durationInFrames ?? total - start, total - start))
@@ -1136,7 +1137,8 @@ const sequenceBars = computed(() => {
 })
 
 const audioBars = computed(() => {
-  const total = Math.max(1, activeComposition.value?.durationInFrames || 1)
+  const total = activeComposition.value?.durationInFrames ?? 0
+  if (total <= 0) return []
   return bridgeAudioTracks.value.map((track, idx) => {
     const start = Math.max(0, Math.min(track.startFrame ?? 0, total))
     const dur = Math.max(1, Math.min(track.durationInFrames ?? total - start, total - start))

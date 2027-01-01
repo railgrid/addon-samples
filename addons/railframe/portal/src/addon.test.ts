@@ -150,4 +150,29 @@ describe('resource builders and formatters', () => {
     expect(formatTimecode(45, 30)).toBe('00:01:15')
     expect(formatTimecode(1862, 30)).toBe('01:02:02')
   })
+
+  it('treats non-fatal provisioning reasons as Pending instead of Failed', () => {
+    for (const reason of ['CreatingProject', 'SyncingScaffold', 'ProvisioningBrowser', 'StartingPreview', 'AuthorizingPreview']) {
+      expect(
+        videoProjectStatus({
+          metadata: { name: 'demo', generation: 1 },
+          status: {
+            observedGeneration: 1,
+            phase: reason,
+            conditions: [{ type: 'Ready', status: 'False', reason }],
+          },
+        }),
+      ).toBe('Pending')
+    }
+    expect(
+      videoProjectStatus({
+        metadata: { name: 'demo', generation: 1 },
+        status: {
+          observedGeneration: 1,
+          phase: 'Inspecting',
+          conditions: [{ type: 'Ready', status: 'False', reason: 'InspectFailed' }],
+        },
+      }),
+    ).toBe('Failed')
+  })
 })

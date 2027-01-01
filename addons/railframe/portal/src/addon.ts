@@ -235,11 +235,23 @@ export type CaptureStreamEvent =
       captured: number
     }
 
+const PENDING_VIDEO_PROJECT_REASONS = new Set([
+  'Pending',
+  'CreatingProject',
+  'SeedingScaffold',
+  'SyncingScaffold',
+  'ProvisioningBrowser',
+  'StartingPreview',
+  'AuthorizingPreview',
+  'Inspecting',
+])
+
 export function videoProjectStatus(vp: VideoProject): 'Ready' | 'Pending' | 'Failed' | 'Deleting' {
   if (vp.metadata.deletionTimestamp) return 'Deleting'
   const ready = vp.status?.conditions?.find(c => c.type === 'Ready')
   const current = (vp.status?.observedGeneration ?? 0) >= (vp.metadata.generation ?? 0)
   if (ready?.status === 'True' && current) return 'Ready'
+  if (ready?.status === 'False' && ready.reason && PENDING_VIDEO_PROJECT_REASONS.has(ready.reason)) return 'Pending'
   return ready?.status === 'False' ? 'Failed' : 'Pending'
 }
 
