@@ -1,0 +1,16 @@
+# Build & tool outputs
+.bin/
+bin/
+*.test
+*.out
+coverage.*
+
+# Frontend dependencies & build outputs (keep portal/dist/.gitkeep)
+node_modules/
+portal/dist/*
+!portal/dist/.gitkeep
+
+# OS & editor files
+.DS_Store
+*.swp
+*~
