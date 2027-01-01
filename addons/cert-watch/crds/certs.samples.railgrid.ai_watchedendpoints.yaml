@@ -1,0 +1,254 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.16.5
+  name: watchedendpoints.certs.samples.railgrid.ai
+spec:
+  group: certs.samples.railgrid.ai
+  names:
+    kind: WatchedEndpoint
+    listKind: WatchedEndpointList
+    plural: watchedendpoints
+    singular: watchedendpoint
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .spec.host
+      name: Host
+      type: string
+    - jsonPath: .spec.port
+      name: Port
+      type: integer
+    - jsonPath: .status.health
+      name: Health
+      type: string
+    - jsonPath: .status.daysRemaining
+      name: Days
+      type: integer
+    - jsonPath: .spec.probeMode
+      name: Mode
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: Age
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: |-
+          WatchedEndpoint tracks a TLS endpoint and monitors its certificate expiration,
+          chain validity, DNS resolution, and optional HTTP status.
+
+          It is cluster-scoped so verbs (check-now, inspect-chain) can be served on each object.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: WatchedEndpointSpec configures what TLS endpoint to probe
+              and the expiry thresholds.
+            properties:
+              checkIntervalMinutes:
+                default: 60
+                description: CheckIntervalMinutes controls how often the reconciler
+                  re-probes the endpoint.
+                maximum: 10080
+                minimum: 5
+                type: integer
+              criticalDaysBeforeExpiry:
+                default: 7
+                description: CriticalDaysBeforeExpiry marks the certificate Critical
+                  when days remaining are at or below this value.
+                maximum: 365
+                minimum: 1
+                type: integer
+              displayName:
+                description: DisplayName is an optional human-friendly label for the
+                  endpoint.
+                maxLength: 128
+                type: string
+              host:
+                description: Host is the DNS hostname or IP address to connect to.
+                maxLength: 253
+                minLength: 1
+                type: string
+              path:
+                description: Path is an optional HTTP GET path checked over TLS after
+                  certificate inspection.
+                maxLength: 512
+                type: string
+              port:
+                default: 443
+                description: Port is the TCP port for the TLS handshake.
+                maximum: 65535
+                minimum: 1
+                type: integer
+              probeMode:
+                default: live
+                description: ProbeMode selects live network probing ("live") or deterministic
+                  demo data ("mock").
+                enum:
+                - live
+                - mock
+                type: string
+              tags:
+                description: Tags are optional labels for grouping or filtering endpoints.
+                items:
+                  type: string
+                type: array
+              warnDaysBeforeExpiry:
+                default: 30
+                description: WarnDaysBeforeExpiry marks the certificate Warning when
+                  days remaining are at or below this value.
+                maximum: 365
+                minimum: 1
+                type: integer
+            required:
+            - host
+            type: object
+          status:
+            description: WatchedEndpointStatus records the latest probe result and
+              conditions for a WatchedEndpoint.
+            properties:
+              conditions:
+                description: Conditions report CertValid and Ready states for the
+                  endpoint.
+                items:
+                  description: Condition contains details for one aspect of the current
+                    state of this API Resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        lastTransitionTime is the last time the condition transitioned from one status to another.
+                        This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        message is a human readable message indicating details about the transition.
+                        This may be an empty string.
+                      maxLength: 32768
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        observedGeneration represents the .metadata.generation that the condition was set based upon.
+                        For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      minimum: 0
+                      type: integer
+                    reason:
+                      description: |-
+                        reason contains a programmatic identifier indicating the reason for the condition's last transition.
+                        Producers of specific condition types may define expected values and meanings for this field,
+                        and whether the values are considered a guaranteed API.
+                        The value should be a CamelCase string.
+                        This field may not be empty.
+                      maxLength: 1024
+                      minLength: 1
+                      pattern: ^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$
+                      type: string
+                    status:
+                      description: status of the condition, one of True, False, Unknown.
+                      enum:
+                      - "True"
+                      - "False"
+                      - Unknown
+                      type: string
+                    type:
+                      description: type of condition in CamelCase or in foo.example.com/CamelCase.
+                      maxLength: 316
+                      pattern: ^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - message
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+              daysRemaining:
+                description: DaysRemaining is the floored whole days until NotAfter
+                  (negative when expired).
+                type: integer
+              health:
+                description: Health is the classified endpoint state (Healthy, Warning,
+                  Critical, Unreachable).
+                enum:
+                - Healthy
+                - Warning
+                - Critical
+                - Unreachable
+                type: string
+              httpStatus:
+                description: HTTPStatus is the status code returned by the optional
+                  HTTP GET check.
+                type: integer
+              issuer:
+                description: Issuer is the leaf certificate issuer common name or
+                  distinguished name.
+                type: string
+              lastCheckedAt:
+                description: LastCheckedAt records when the endpoint was last probed.
+                format: date-time
+                type: string
+              lastError:
+                description: LastError records the most recent probe failure message,
+                  if any.
+                type: string
+              notAfter:
+                description: NotAfter is the leaf certificate expiration time.
+                format: date-time
+                type: string
+              notBefore:
+                description: NotBefore is the leaf certificate start of validity.
+                format: date-time
+                type: string
+              observedGeneration:
+                description: ObservedGeneration is the metadata.generation corresponding
+                  to this status.
+                format: int64
+                type: integer
+              resolvedIPs:
+                description: ResolvedIPs lists the IP addresses returned by DNS lookup
+                  for Host.
+                items:
+                  type: string
+                type: array
+              sans:
+                description: SANs lists DNS names and IP addresses from the leaf certificate
+                  Subject Alternative Names.
+                items:
+                  type: string
+                type: array
+              subject:
+                description: Subject is the leaf certificate subject common name or
+                  distinguished name.
+                type: string
+            required:
+            - daysRemaining
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

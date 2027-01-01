@@ -1,0 +1,168 @@
+/* Scoped styles for addon-webhook-router, layered on the Railgrid console's
+ * Violet Circuit design tokens (light theme default). Every rule lives under
+ * .wr-app so nothing leaks into the host console. */
+
+.wr-app {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 72px;
+}
+
+.wr-app .wr-sections {
+  display: grid;
+  gap: 16px;
+}
+
+.wr-app .wr-filters {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  align-items: end;
+  margin-bottom: 12px;
+}
+
+.wr-app .wr-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wr-app .wr-field-label {
+  color: var(--color-text-secondary, #565975);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.wr-app .wr-field-hint {
+  color: var(--color-text-muted, #60637b);
+  font-size: 12px;
+  margin: 0;
+}
+
+.wr-app .wr-field-error {
+  color: var(--color-danger, #b22a32);
+  font-size: 12px;
+}
+
+.wr-app .wr-checkbox-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-primary, #14152a);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.wr-app .wr-facts {
+  display: grid;
+  gap: 8px 16px;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  margin: 0;
+}
+
+.wr-app .wr-facts dt {
+  color: var(--color-text-muted, #60637b);
+  font-size: 12px;
+}
+
+.wr-app .wr-facts dd {
+  color: var(--color-text-primary, #14152a);
+  font-size: 13px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.wr-app .wr-row-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+}
+
+.wr-app .wr-simulate-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.wr-app .wr-simulate-bar .k-input {
+  max-width: 240px;
+}
+
+.wr-app .wr-inspector {
+  background: var(--color-surface-overlay, #eaeaf2);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 6px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.wr-app .wr-inspector-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.wr-app .wr-inspector-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--color-text-secondary, #565975);
+}
+
+.wr-app .wr-inspector-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.wr-app .wr-json-pre {
+  background: var(--color-surface-raised, #ffffff);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 4px;
+  color: var(--color-text-primary, #14152a);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+  max-height: 280px;
+  overflow: auto;
+  padding: 10px 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.wr-app .wr-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+}
+
+.wr-app .wr-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.wr-app .wr-pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wr-app .wr-code-note {
+  background: var(--color-surface-overlay, #eaeaf2);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 4px;
+  color: var(--color-text-secondary, #565975);
+  font-size: 12px;
+  padding: 8px 10px;
+}

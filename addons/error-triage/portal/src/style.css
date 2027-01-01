@@ -1,0 +1,171 @@
+/* Error Triage add-on styles scoped under .et-app.
+ * Uses semantic console tokens with light-theme defaults so both Light
+ * (default) and Dark Console themes render cleanly. */
+
+.et-app {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 72px;
+}
+
+.et-app .et-sections {
+  display: grid;
+  gap: 16px;
+}
+
+.et-app .et-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.et-app .et-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.et-app .et-filter-select {
+  min-width: 150px;
+}
+
+.et-app .et-issue-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.et-app .et-issue-headline {
+  color: var(--color-text-primary, #14152a);
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.et-app .et-issue-headline:hover {
+  color: var(--color-accent, #6b48e8);
+}
+
+.et-app .et-issue-meta {
+  color: var(--color-text-muted, #60637b);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.et-app .et-facts {
+  display: grid;
+  gap: 8px 16px;
+  grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+  margin: 0;
+}
+
+.et-app .et-facts dt {
+  color: var(--color-text-muted, #60637b);
+  font-size: 12px;
+}
+
+.et-app .et-facts dd {
+  color: var(--color-text-primary, #14152a);
+  font-size: 13px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.et-app .et-stack {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 4px;
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  background: var(--color-surface-overlay, #eaeaf2);
+  color: var(--color-text-primary, #14152a);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.et-app .et-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.et-app .et-field-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.et-app .et-field-label {
+  color: var(--color-text-secondary, #565975);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.et-app .et-field-hint {
+  color: var(--color-text-muted, #60637b);
+  font-size: 12px;
+}
+
+.et-app .et-field-error {
+  color: var(--color-danger, #b22a32);
+  font-size: 12px;
+}
+
+.et-app .et-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.et-app .et-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+}
+
+.et-app .et-link {
+  color: var(--color-accent, #6b48e8);
+  text-decoration: none;
+}
+
+.et-app .et-link:hover {
+  text-decoration: underline;
+}
+
+.et-app .et-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.et-app .et-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.et-app .et-badge-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.et-app .et-note-card {
+  padding: 10px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  background: var(--color-surface-overlay, #eaeaf2);
+  color: var(--color-text-secondary, #565975);
+  font-size: 12px;
+}

@@ -1,0 +1,302 @@
+/* Scoped under .so-app so rules inherit the Console's light-theme tokens
+ * cleanly without leaking styles outside the custom element. */
+
+.so-app {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 72px;
+}
+
+.so-app .so-sections {
+  display: grid;
+  gap: 16px;
+}
+
+.so-app .so-kpi-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.so-app .so-kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  background: var(--color-surface-raised, #ffffff);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 6px;
+}
+
+.so-app .so-kpi-sub {
+  color: var(--color-text-muted, #60637b);
+  font-size: 12px;
+}
+
+.so-app .so-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.so-app .so-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary, #565975);
+  background: var(--color-surface-raised, #ffffff);
+  border: 1px solid var(--color-border-default, #dfdeeb);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.so-app .so-chip:hover {
+  background: var(--color-surface-hover, #e3e3ee);
+  color: var(--color-text-primary, #14152a);
+}
+
+.so-app .so-chip--active {
+  color: var(--color-accent, #6b48e8);
+  background: var(--color-accent-subtle, rgba(107, 72, 232, 0.1));
+  border-color: var(--color-accent, #6b48e8);
+}
+
+.so-app .so-pending-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}
+
+.so-app .so-approval-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--color-surface-raised, #ffffff);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 6px;
+}
+
+.so-app .so-approval-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.so-app .so-approval-card__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary, #14152a);
+}
+
+.so-app .so-approval-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--color-text-secondary, #565975);
+}
+
+.so-app .so-approval-card__amount {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-text-primary, #14152a);
+}
+
+.so-app .so-approval-card__notes {
+  margin: 0;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: var(--color-text-secondary, #565975);
+  background: var(--color-surface-overlay, #eaeaf2);
+  border-radius: 4px;
+}
+
+.so-app .so-approval-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border-subtle, #e7e6f1);
+}
+
+.so-app .so-btn-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.so-app .so-policy-note {
+  font-size: 12px;
+  color: var(--color-text-muted, #60637b);
+}
+
+.so-app .so-policy-note--over {
+  color: var(--color-danger, #b22a32);
+  font-weight: 500;
+}
+
+.so-app .so-facts {
+  display: grid;
+  gap: 10px 16px;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  margin: 0;
+}
+
+.so-app .so-facts dt {
+  color: var(--color-text-muted, #60637b);
+  font-size: 12px;
+}
+
+.so-app .so-facts dd {
+  color: var(--color-text-primary, #14152a);
+  font-size: 13px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.so-app .so-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.so-app .so-field-label {
+  color: var(--color-text-secondary, #565975);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.so-app .so-field-hint {
+  color: var(--color-text-muted, #60637b);
+  font-size: 12px;
+}
+
+.so-app .so-field-error {
+  color: var(--color-danger, #b22a32);
+  font-size: 12px;
+}
+
+.so-app .so-row-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+.so-app .so-lookup-bar {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(180px, 240px) minmax(0, 1fr) auto;
+  align-items: end;
+}
+
+@media (max-width: 720px) {
+  .so-app .so-lookup-bar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.so-app .so-customer-list {
+  display: grid;
+  gap: 12px;
+}
+
+.so-app .so-customer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: var(--color-surface-overlay, #eaeaf2);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 6px;
+}
+
+.so-app .so-customer-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.so-app .so-customer-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary, #14152a);
+}
+
+.so-app .so-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+}
+
+.so-app .so-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.so-app .so-timeline-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  background: var(--color-surface-overlay, #eaeaf2);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 6px;
+}
+
+.so-app .so-timeline-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.so-app .so-timeline-meta {
+  font-size: 12px;
+  color: var(--color-text-muted, #60637b);
+}
+
+.so-app .so-timeline-detail {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-primary, #14152a);
+}
+
+.so-app .so-inline-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.so-app .so-form-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.so-app .so-code-inline {
+  padding: 1px 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  background: var(--color-surface-overlay, #eaeaf2);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 3px;
+}

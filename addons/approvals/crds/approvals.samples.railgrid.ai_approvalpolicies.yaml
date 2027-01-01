@@ -1,0 +1,236 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.16.5
+  name: approvalpolicies.approvals.samples.railgrid.ai
+spec:
+  group: approvals.samples.railgrid.ai
+  names:
+    kind: ApprovalPolicy
+    listKind: ApprovalPolicyList
+    plural: approvalpolicies
+    singular: approvalpolicy
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .spec.category
+      name: Category
+      type: string
+    - jsonPath: .spec.slaHours
+      name: SLA(h)
+      type: integer
+    - jsonPath: .status.requestCount
+      name: Requests
+      type: integer
+    - jsonPath: .status.pendingCount
+      name: Pending
+      type: integer
+    - jsonPath: .status.breachedCount
+      name: Breached
+      type: integer
+    - jsonPath: .metadata.creationTimestamp
+      name: Age
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: ApprovalPolicy defines a reusable multi-stage approval workflow
+          and SLA target.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: ApprovalPolicySpec defines the stages, threshold, and SLA
+              for a policy.
+            properties:
+              category:
+                description: Category classifies the type of approval request governed
+                  by this policy.
+                enum:
+                - purchase
+                - access
+                - security
+                - legal
+                - headcount
+                type: string
+              description:
+                description: Description explains when this policy applies.
+                type: string
+              displayName:
+                description: DisplayName is the friendly policy name shown in the
+                  console.
+                maxLength: 128
+                minLength: 1
+                type: string
+              minAmountCents:
+                description: MinAmountCents is the minimum monetary value (in minor
+                  currency units) for which this policy applies.
+                format: int64
+                minimum: 0
+                type: integer
+              slaHours:
+                default: 24
+                description: SLAHours is the target turnaround time in hours before
+                  a pending request breaches SLA.
+                maximum: 720
+                minimum: 1
+                type: integer
+              stages:
+                description: Stages are executed sequentially; each must reach quorum
+                  before the next begins.
+                items:
+                  description: PolicyStage defines one sequential review stage and
+                    its approval quorum.
+                  properties:
+                    approvers:
+                      description: Approvers lists the user emails or identifiers
+                        authorized to vote in this stage.
+                      items:
+                        type: string
+                      minItems: 1
+                      type: array
+                    key:
+                      description: Key is the stable identifier for this stage within
+                        the policy.
+                      maxLength: 64
+                      minLength: 1
+                      type: string
+                    label:
+                      description: Label is the human-readable title shown in the
+                        stepper and audit trail.
+                      maxLength: 128
+                      minLength: 1
+                      type: string
+                    quorum:
+                      default: 1
+                      description: Quorum is the number of unique approved votes required
+                        to complete this stage.
+                      minimum: 1
+                      type: integer
+                  required:
+                  - approvers
+                  - key
+                  - label
+                  - quorum
+                  type: object
+                maxItems: 10
+                minItems: 1
+                type: array
+                x-kubernetes-list-map-keys:
+                - key
+                x-kubernetes-list-type: map
+              tags:
+                description: Tags organize policies for filtering and reporting.
+                items:
+                  type: string
+                type: array
+            required:
+            - category
+            - displayName
+            - slaHours
+            - stages
+            type: object
+          status:
+            description: ApprovalPolicyStatus reports live counts aggregated across
+              requests referencing this policy.
+            properties:
+              breachedCount:
+                description: BreachedCount is the number of pending requests referencing
+                  this policy that breached SLA.
+                type: integer
+              conditions:
+                description: Conditions describe the current readiness state of the
+                  policy.
+                items:
+                  description: Condition contains details for one aspect of the current
+                    state of this API Resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        lastTransitionTime is the last time the condition transitioned from one status to another.
+                        This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        message is a human readable message indicating details about the transition.
+                        This may be an empty string.
+                      maxLength: 32768
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        observedGeneration represents the .metadata.generation that the condition was set based upon.
+                        For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      minimum: 0
+                      type: integer
+                    reason:
+                      description: |-
+                        reason contains a programmatic identifier indicating the reason for the condition's last transition.
+                        Producers of specific condition types may define expected values and meanings for this field,
+                        and whether the values are considered a guaranteed API.
+                        The value should be a CamelCase string.
+                        This field may not be empty.
+                      maxLength: 1024
+                      minLength: 1
+                      pattern: ^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$
+                      type: string
+                    status:
+                      description: status of the condition, one of True, False, Unknown.
+                      enum:
+                      - "True"
+                      - "False"
+                      - Unknown
+                      type: string
+                    type:
+                      description: type of condition in CamelCase or in foo.example.com/CamelCase.
+                      maxLength: 316
+                      pattern: ^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - message
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+              observedGeneration:
+                description: ObservedGeneration is the last metadata generation reconciled.
+                format: int64
+                type: integer
+              pendingCount:
+                description: PendingCount is the number of pending requests referencing
+                  this policy.
+                type: integer
+              requestCount:
+                description: RequestCount is the total number of requests referencing
+                  this policy.
+                type: integer
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

@@ -1,0 +1,393 @@
+/* Scoped layout and component refinements for the flags add-on.
+ * Uses Railgrid's Violet Circuit light-first semantic tokens so both Light
+ * (default) and Dark Console themes stay coherent. */
+
+.fl-app {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 72px;
+}
+
+.fl-app .fl-sections {
+  display: grid;
+  gap: 16px;
+}
+
+.fl-app .fl-kpis {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+.fl-app .fl-kpi-card {
+  background: var(--color-surface-raised, #ffffff);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+}
+
+.fl-app .fl-kpi-value {
+  color: var(--color-text-primary, #14152a);
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.fl-app .fl-kpi-value--danger {
+  color: var(--color-danger, #b22a32);
+}
+
+.fl-app .fl-kpi-value--success {
+  color: var(--color-success, #067246);
+}
+
+.fl-app .fl-kpi-value--warning {
+  color: var(--color-warning, #8f5500);
+}
+
+.fl-app .fl-env-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.fl-app .fl-env-tab {
+  background: var(--color-surface-raised, #ffffff);
+  border: 1px solid var(--color-border-default, #dfdeeb);
+  border-radius: 4px;
+  color: var(--color-text-secondary, #565975);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 10px;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.fl-app .fl-env-tab:hover {
+  background: var(--color-surface-hover, #e3e3ee);
+  color: var(--color-text-primary, #14152a);
+}
+
+.fl-app .fl-env-tab.is-active {
+  background: var(--color-accent-subtle, rgba(107, 72, 232, 0.1));
+  border-color: var(--color-accent, #6b48e8);
+  color: var(--color-accent, #6b48e8);
+}
+
+.fl-app .fl-facts {
+  display: grid;
+  gap: 8px 16px;
+  grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+  margin: 0;
+}
+
+.fl-app .fl-facts dt {
+  color: var(--color-text-muted, #60637b);
+  font-size: 12px;
+}
+
+.fl-app .fl-facts dd {
+  color: var(--color-text-primary, #14152a);
+  font-size: 13px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.fl-app .fl-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fl-app .fl-field-label {
+  color: var(--color-text-secondary, #565975);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.fl-app .fl-field-hint {
+  color: var(--color-text-muted, #60637b);
+  font-size: 11px;
+}
+
+.fl-app .fl-field-error {
+  color: var(--color-danger, #b22a32);
+  font-size: 12px;
+}
+
+.fl-app .fl-key-code {
+  background: var(--color-surface-overlay, #eaeaf2);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 3px;
+  color: var(--color-text-primary, #14152a);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  padding: 2px 5px;
+}
+
+.fl-app .fl-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.fl-app .fl-rollout {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 120px;
+}
+
+.fl-app .fl-rollout-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--color-text-secondary, #565975);
+  font-variant-numeric: tabular-nums;
+}
+
+.fl-app .fl-progress {
+  background: var(--color-surface-overlay, #eaeaf2);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 3px;
+  height: 6px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.fl-app .fl-progress-bar {
+  background: var(--color-accent, #6b48e8);
+  height: 100%;
+  transition: width 0.15s ease;
+}
+
+.fl-app .fl-progress-bar--off {
+  background: var(--color-text-muted, #60637b);
+}
+
+.fl-app .fl-progress-bar--danger {
+  background: var(--color-danger, #b22a32);
+}
+
+.fl-app .fl-progress-bar--success {
+  background: var(--color-success, #067246);
+}
+
+.fl-app .fl-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.fl-app .fl-eval-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  align-items: end;
+}
+
+.fl-app .fl-eval-result {
+  background: var(--color-surface-overlay, #eaeaf2);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 12px 14px;
+}
+
+.fl-app .fl-eval-result-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fl-app .fl-eval-result-meta {
+  display: grid;
+  gap: 6px 16px;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  font-size: 12px;
+  color: var(--color-text-secondary, #565975);
+}
+
+.fl-app .fl-eval-result-meta strong {
+  color: var(--color-text-primary, #14152a);
+  font-weight: 600;
+}
+
+.fl-app .fl-bucket-track {
+  background: var(--color-surface-raised, #ffffff);
+  border: 1px solid var(--color-border-default, #dfdeeb);
+  border-radius: 3px;
+  height: 8px;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.fl-app .fl-bucket-fill {
+  background: var(--color-accent, #6b48e8);
+  height: 100%;
+}
+
+.fl-app .fl-rule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fl-app .fl-rule-card {
+  background: var(--color-surface-overlay, #eaeaf2);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+}
+
+.fl-app .fl-rule-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fl-app .fl-rule-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-primary, #14152a);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fl-app .fl-rule-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.fl-app .fl-rule-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fl-app .fl-inline-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-primary, #14152a);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.fl-app .fl-range-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fl-app .fl-range-input {
+  accent-color: var(--color-accent, #6b48e8);
+  flex: 1;
+}
+
+.fl-app .fl-number-input {
+  width: 72px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fl-app .fl-add-env-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.fl-app .fl-add-env-row .k-input {
+  max-width: 240px;
+}
+
+.fl-app .fl-create-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.fl-app .fl-badge-kill {
+  background: rgba(178, 42, 50, 0.12);
+  border: 1px solid rgba(178, 42, 50, 0.28);
+  color: var(--color-danger, #b22a32);
+  border-radius: 3px;
+}
+
+.fl-app .fl-badge-true {
+  background: rgba(6, 114, 70, 0.12);
+  border: 1px solid rgba(6, 114, 70, 0.26);
+  color: var(--color-success, #067246);
+  border-radius: 3px;
+}
+
+.fl-app .fl-badge-false {
+  background: var(--color-surface-raised, #ffffff);
+  border: 1px solid var(--color-border-default, #dfdeeb);
+  color: var(--color-text-secondary, #565975);
+  border-radius: 3px;
+}
+
+.fl-app .fl-textarea {
+  min-height: 64px;
+  resize: vertical;
+}
+
+.fl-app .fl-toolbar-card {
+  background: var(--color-surface-raised, #ffffff);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+}
+
+.fl-app .fl-toolbar-label {
+  color: var(--color-text-muted, #60637b);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.fl-app .fl-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fl-app .fl-empty-note {
+  color: var(--color-text-muted, #60637b);
+  font-size: 13px;
+  margin: 0;
+}
+
+.fl-app .fl-muted {
+  color: var(--color-text-muted, #60637b);
+}

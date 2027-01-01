@@ -1,0 +1,195 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.16.5
+  name: customeraccounts.invoicing.samples.railgrid.ai
+spec:
+  group: invoicing.samples.railgrid.ai
+  names:
+    kind: CustomerAccount
+    listKind: CustomerAccountList
+    plural: customeraccounts
+    shortNames:
+    - custacct
+    singular: customeraccount
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .spec.displayName
+      name: Customer
+      type: string
+    - jsonPath: .spec.currency
+      name: Currency
+      type: string
+    - jsonPath: .spec.paymentTermsDays
+      name: Terms
+      type: integer
+    - jsonPath: .status.invoiceCount
+      name: Invoices
+      type: integer
+    - jsonPath: .status.openBalanceCents
+      name: Open Cents
+      type: integer
+    - jsonPath: .status.overdueCount
+      name: Overdue
+      type: integer
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: CustomerAccount represents a billable wholesale customer.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: CustomerAccountSpec describes a billable customer account.
+            properties:
+              billingEmail:
+                description: BillingEmail is the primary accounts payable email address.
+                maxLength: 254
+                type: string
+              companyAddress:
+                description: CompanyAddress is the multi-line billing address printed
+                  on invoices.
+                maxLength: 1000
+                type: string
+              currency:
+                default: USD
+                description: Currency is the ISO 4217 3-letter currency code.
+                pattern: ^[A-Z]{3}$
+                type: string
+              displayName:
+                description: DisplayName is the customer's legal or commercial name.
+                maxLength: 200
+                minLength: 1
+                type: string
+              notes:
+                description: Notes holds internal billing notes for this account.
+                maxLength: 2000
+                type: string
+              paymentTermsDays:
+                default: 30
+                description: PaymentTermsDays is the default net payment window in
+                  calendar days.
+                maximum: 365
+                minimum: 0
+                type: integer
+              taxId:
+                description: TaxID is the customer's VAT, EIN, or tax registration
+                  identifier.
+                maxLength: 100
+                type: string
+            required:
+            - displayName
+            type: object
+          status:
+            description: |-
+              CustomerAccountStatus reports aggregated receivable totals across the
+              customer's invoices. All monetary figures use exact integer cents.
+            properties:
+              conditions:
+                description: Conditions report reconciliation state.
+                items:
+                  description: Condition contains details for one aspect of the current
+                    state of this API Resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        lastTransitionTime is the last time the condition transitioned from one status to another.
+                        This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        message is a human readable message indicating details about the transition.
+                        This may be an empty string.
+                      maxLength: 32768
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        observedGeneration represents the .metadata.generation that the condition was set based upon.
+                        For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      minimum: 0
+                      type: integer
+                    reason:
+                      description: |-
+                        reason contains a programmatic identifier indicating the reason for the condition's last transition.
+                        Producers of specific condition types may define expected values and meanings for this field,
+                        and whether the values are considered a guaranteed API.
+                        The value should be a CamelCase string.
+                        This field may not be empty.
+                      maxLength: 1024
+                      minLength: 1
+                      pattern: ^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$
+                      type: string
+                    status:
+                      description: status of the condition, one of True, False, Unknown.
+                      enum:
+                      - "True"
+                      - "False"
+                      - Unknown
+                      type: string
+                    type:
+                      description: type of condition in CamelCase or in foo.example.com/CamelCase.
+                      maxLength: 316
+                      pattern: ^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - message
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+              invoiceCount:
+                description: InvoiceCount is the number of non-voided invoices referencing
+                  this account.
+                type: integer
+              observedGeneration:
+                description: ObservedGeneration is the last spec generation reconciled.
+                format: int64
+                type: integer
+              openBalanceCents:
+                description: |-
+                  OpenBalanceCents is the total outstanding balance across issued and
+                  partially paid invoices, in integer cents.
+                format: int64
+                type: integer
+              overdueCount:
+                description: OverdueCount is the number of currently overdue invoices
+                  for this account.
+                type: integer
+              totalPaidCents:
+                description: |-
+                  TotalPaidCents is the total amount collected across all invoices for this
+                  account, in integer cents.
+                format: int64
+                type: integer
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

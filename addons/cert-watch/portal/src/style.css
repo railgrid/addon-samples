@@ -1,0 +1,170 @@
+/* Scoped layout styles for cert-watch on top of Console k-* tokens.
+ * Light theme is default; fallbacks use exact light Violet Circuit values. */
+
+.cw-app {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 72px;
+}
+
+.cw-app .cw-sections {
+  display: grid;
+  gap: 16px;
+}
+
+.cw-app .cw-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cw-app .cw-facts {
+  display: grid;
+  gap: 10px 16px;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  margin: 0;
+}
+
+.cw-app .cw-facts dt {
+  color: var(--color-text-muted, #60637b);
+  font-size: 12px;
+}
+
+.cw-app .cw-facts dd {
+  color: var(--color-text-primary, #14152a);
+  font-size: 13px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.cw-app .cw-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+}
+
+.cw-app .cw-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cw-app .cw-form-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.cw-app .cw-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cw-app .cw-field-label {
+  color: var(--color-text-secondary, #565975);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.cw-app .cw-field-hint {
+  color: var(--color-text-muted, #60637b);
+  font-size: 11px;
+}
+
+.cw-app .cw-field-error {
+  color: var(--color-danger, #b22a32);
+  font-size: 12px;
+}
+
+.cw-app .cw-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.cw-app .cw-chain-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.cw-app .cw-chain-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cw-app .cw-chain-item {
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 6px;
+  background: var(--color-surface-overlay, #eaeaf2);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cw-app .cw-chain-item__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cw-app .cw-chain-item__title {
+  color: var(--color-text-primary, #14152a);
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.cw-app .cw-disclosure {
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 6px;
+  background: var(--color-surface-raised, #ffffff);
+  padding: 12px 14px;
+}
+
+.cw-app .cw-disclosure summary {
+  cursor: pointer;
+  color: var(--color-text-primary, #14152a);
+  font-size: 13px;
+  font-weight: 500;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cw-app .cw-disclosure summary::-webkit-details-marker {
+  display: none;
+}
+
+.cw-app .cw-disclosure__body {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border-subtle, #e7e6f1);
+}
+
+.cw-app .cw-muted {
+  color: var(--color-text-muted, #60637b);
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .cw-app .cw-facts {
+    grid-template-columns: 1fr;
+    gap: 4px 0;
+  }
+}

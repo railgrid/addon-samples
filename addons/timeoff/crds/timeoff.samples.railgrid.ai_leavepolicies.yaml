@@ -1,0 +1,230 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.16.5
+  name: leavepolicies.timeoff.samples.railgrid.ai
+spec:
+  group: timeoff.samples.railgrid.ai
+  names:
+    kind: LeavePolicy
+    listKind: LeavePolicyList
+    plural: leavepolicies
+    singular: leavepolicy
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .spec.leaveType
+      name: Type
+      type: string
+    - jsonPath: .spec.annualAccrualHours
+      name: Annual (h)
+      type: integer
+    - jsonPath: .status.employeeCount
+      name: Employees
+      type: integer
+    - jsonPath: .status.pendingCount
+      name: Pending
+      type: integer
+    - jsonPath: .spec.active
+      name: Active
+      type: boolean
+    - jsonPath: .metadata.creationTimestamp
+      name: Age
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: |-
+          LeavePolicy defines a workspace's leave policy: accrual limits, carryover
+          cap, negative balance allowance, approval workflow, notice requirements, and
+          company holidays excluded from working-day deductions. All durations use
+          exact integer hours.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: LeavePolicySpec describes a leave policy.
+            properties:
+              active:
+                default: true
+                description: Active indicates whether new leave requests may be submitted
+                  under this policy.
+                type: boolean
+              annualAccrualHours:
+                description: AnnualAccrualHours is the annual accrual allowance in
+                  exact integer hours.
+                format: int32
+                maximum: 2080
+                minimum: 0
+                type: integer
+              carryoverCapHours:
+                description: CarryoverCapHours is the maximum unused hours carried
+                  over per year.
+                format: int32
+                maximum: 2080
+                minimum: 0
+                type: integer
+              displayName:
+                description: DisplayName is the human-readable policy name.
+                maxLength: 128
+                minLength: 1
+                type: string
+              holidays:
+                description: |-
+                  Holidays is a list of company holiday dates (YYYY-MM-DD) excluded from
+                  working-day deductions.
+                items:
+                  type: string
+                maxItems: 100
+                type: array
+              leaveType:
+                description: LeaveType classifies the category of leave.
+                enum:
+                - pto
+                - sick
+                - parental
+                - bereavement
+                - unpaid
+                - sabbatical
+                type: string
+              maxNegativeHours:
+                default: 0
+                description: MaxNegativeHours is how many hours below zero an employee
+                  may borrow.
+                format: int32
+                maximum: 400
+                minimum: 0
+                type: integer
+              minNoticeDays:
+                description: MinNoticeDays is the minimum number of calendar days
+                  notice before start date.
+                format: int32
+                maximum: 365
+                minimum: 0
+                type: integer
+              notes:
+                description: Notes holds policy documentation or eligibility notes.
+                maxLength: 2000
+                type: string
+              requiresApproval:
+                default: true
+                description: |-
+                  RequiresApproval controls whether new requests stay pending until approved
+                  or auto-approve immediately.
+                type: boolean
+              slug:
+                description: Slug is the short URL-friendly identifier for this policy.
+                maxLength: 64
+                minLength: 1
+                pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+                type: string
+            required:
+            - annualAccrualHours
+            - displayName
+            - leaveType
+            - slug
+            type: object
+          status:
+            description: LeavePolicyStatus summarizes live metrics for the policy.
+            properties:
+              approvedHoursYTD:
+                description: ApprovedHoursYTD is total approved leave hours starting
+                  in the current calendar year.
+                format: int32
+                type: integer
+              conditions:
+                items:
+                  description: Condition contains details for one aspect of the current
+                    state of this API Resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        lastTransitionTime is the last time the condition transitioned from one status to another.
+                        This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        message is a human readable message indicating details about the transition.
+                        This may be an empty string.
+                      maxLength: 32768
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        observedGeneration represents the .metadata.generation that the condition was set based upon.
+                        For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      minimum: 0
+                      type: integer
+                    reason:
+                      description: |-
+                        reason contains a programmatic identifier indicating the reason for the condition's last transition.
+                        Producers of specific condition types may define expected values and meanings for this field,
+                        and whether the values are considered a guaranteed API.
+                        The value should be a CamelCase string.
+                        This field may not be empty.
+                      maxLength: 1024
+                      minLength: 1
+                      pattern: ^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$
+                      type: string
+                    status:
+                      description: status of the condition, one of True, False, Unknown.
+                      enum:
+                      - "True"
+                      - "False"
+                      - Unknown
+                      type: string
+                    type:
+                      description: type of condition in CamelCase or in foo.example.com/CamelCase.
+                      maxLength: 316
+                      pattern: ^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - message
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+              employeeCount:
+                description: EmployeeCount is how many EmployeeBalances reference
+                  this policy.
+                format: int32
+                type: integer
+              observedGeneration:
+                description: ObservedGeneration is the last spec generation reconciled.
+                format: int64
+                type: integer
+              pendingCount:
+                description: PendingCount is how many pending leave requests use this
+                  policy.
+                format: int32
+                type: integer
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

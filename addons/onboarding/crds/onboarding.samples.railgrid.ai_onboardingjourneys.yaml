@@ -1,0 +1,274 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.16.5
+  name: onboardingjourneys.onboarding.samples.railgrid.ai
+spec:
+  group: onboarding.samples.railgrid.ai
+  names:
+    kind: OnboardingJourney
+    listKind: OnboardingJourneyList
+    plural: onboardingjourneys
+    shortNames:
+    - objourney
+    - objourneys
+    singular: onboardingjourney
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .spec.subjectName
+      name: Subject
+      type: string
+    - jsonPath: .spec.kind
+      name: Kind
+      type: string
+    - jsonPath: .spec.state
+      name: State
+      type: string
+    - jsonPath: .status.progressBps
+      name: Progress BPS
+      type: integer
+    - jsonPath: .status.overdueTasks
+      name: Overdue
+      type: integer
+    - jsonPath: .spec.startDate
+      name: Start
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: Age
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: |-
+          OnboardingJourney tracks an individual hire, customer organization,
+          contractor, or partner moving through an OnboardingPlan.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: OnboardingJourneySpec describes one onboarding journey instance.
+            properties:
+              buddyEmail:
+                description: BuddyEmail is the onboarding buddy or implementation
+                  engineer email.
+                maxLength: 254
+                type: string
+              crmAccountRef:
+                description: CRMAccountRef names an optional CRM Account linked to
+                  a customer journey.
+                maxLength: 253
+                type: string
+              department:
+                description: Department is the team, department, or customer segment.
+                maxLength: 128
+                type: string
+              kind:
+                default: employee
+                description: Kind classifies the subject being onboarded.
+                enum:
+                - employee
+                - customer
+                - contractor
+                - partner
+                type: string
+              managerEmail:
+                description: ManagerEmail is the manager or account owner email address.
+                maxLength: 254
+                type: string
+              notes:
+                description: Notes holds optional onboarding context or handoff notes.
+                maxLength: 2048
+                type: string
+              planRef:
+                description: PlanRef names the OnboardingPlan template this journey
+                  started from.
+                maxLength: 253
+                minLength: 1
+                type: string
+              repositoryRef:
+                description: RepositoryRef names an optional Code repository tracked
+                  for first PR progress.
+                maxLength: 253
+                type: string
+              sandboxInstanceRef:
+                description: SandboxInstanceRef names the linked Infrastructure Instance
+                  provisioned for this journey.
+                maxLength: 253
+                type: string
+              sandboxTemplateRef:
+                description: SandboxTemplateRef names the Infrastructure Template
+                  used for the provisioned sandbox.
+                maxLength: 253
+                type: string
+              startDate:
+                description: StartDate is the UTC calendar start date (YYYY-MM-DD).
+                pattern: ^\d{4}-\d{2}-\d{2}$
+                type: string
+              state:
+                default: active
+                description: State is the lifecycle state of the journey.
+                enum:
+                - planned
+                - active
+                - completed
+                - paused
+                - cancelled
+                type: string
+              subjectEmail:
+                description: SubjectEmail is the primary email address for the subject.
+                maxLength: 254
+                type: string
+              subjectName:
+                description: SubjectName is the person or customer organization being
+                  onboarded.
+                maxLength: 160
+                minLength: 1
+                type: string
+              targetDate:
+                description: TargetDate is the expected completion UTC date (YYYY-MM-DD).
+                pattern: ^$|^\d{4}-\d{2}-\d{2}$
+                type: string
+              welcomeDocRef:
+                description: WelcomeDocRef names the linked Worksuite Document created
+                  for this journey.
+                maxLength: 253
+                type: string
+            required:
+            - planRef
+            - startDate
+            - subjectName
+            type: object
+          status:
+            description: OnboardingJourneyStatus summarizes materialized task progress
+              in Postgres.
+            properties:
+              completedTasks:
+                description: CompletedTasks is how many tasks are completed.
+                format: int32
+                type: integer
+              conditions:
+                items:
+                  description: Condition contains details for one aspect of the current
+                    state of this API Resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        lastTransitionTime is the last time the condition transitioned from one status to another.
+                        This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        message is a human readable message indicating details about the transition.
+                        This may be an empty string.
+                      maxLength: 32768
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        observedGeneration represents the .metadata.generation that the condition was set based upon.
+                        For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      minimum: 0
+                      type: integer
+                    reason:
+                      description: |-
+                        reason contains a programmatic identifier indicating the reason for the condition's last transition.
+                        Producers of specific condition types may define expected values and meanings for this field,
+                        and whether the values are considered a guaranteed API.
+                        The value should be a CamelCase string.
+                        This field may not be empty.
+                      maxLength: 1024
+                      minLength: 1
+                      pattern: ^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$
+                      type: string
+                    status:
+                      description: status of the condition, one of True, False, Unknown.
+                      enum:
+                      - "True"
+                      - "False"
+                      - Unknown
+                      type: string
+                    type:
+                      description: type of condition in CamelCase or in foo.example.com/CamelCase.
+                      maxLength: 316
+                      pattern: ^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - message
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+              health:
+                description: 'Health is the derived journey health: on_track, at_risk,
+                  or blocked.'
+                type: string
+              observedGeneration:
+                description: ObservedGeneration is the last spec generation reconciled.
+                format: int64
+                type: integer
+              overdueTasks:
+                description: OverdueTasks is how many non-terminal tasks are past
+                  their due date.
+                format: int32
+                type: integer
+              pendingTasks:
+                description: PendingTasks is how many tasks are pending or in progress.
+                format: int32
+                type: integer
+              progressBps:
+                description: ProgressBps is (completedTasks + skippedTasks) * 10000
+                  / totalTasks.
+                format: int64
+                type: integer
+              requiredRemaining:
+                description: RequiredRemaining is how many required tasks are not
+                  completed or skipped.
+                format: int32
+                type: integer
+              sandboxInstanceRef:
+                description: SandboxInstanceRef mirrors the provisioned Infrastructure
+                  Instance name.
+                type: string
+              skippedTasks:
+                description: SkippedTasks is how many tasks were explicitly skipped.
+                format: int32
+                type: integer
+              totalTasks:
+                description: TotalTasks is the total number of materialized checklist
+                  tasks.
+                format: int32
+                type: integer
+              welcomeDocRef:
+                description: WelcomeDocRef mirrors the linked Worksuite Document name.
+                type: string
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

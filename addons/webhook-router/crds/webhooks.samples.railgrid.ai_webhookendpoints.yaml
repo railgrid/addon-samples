@@ -1,0 +1,211 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.16.5
+  name: webhookendpoints.webhooks.samples.railgrid.ai
+spec:
+  group: webhooks.samples.railgrid.ai
+  names:
+    kind: WebhookEndpoint
+    listKind: WebhookEndpointList
+    plural: webhookendpoints
+    singular: webhookendpoint
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .spec.source
+      name: Source
+      type: string
+    - jsonPath: .spec.signatureAlgorithm
+      name: Algorithm
+      type: string
+    - jsonPath: .status.totalDeliveries
+      name: Total
+      type: integer
+    - jsonPath: .status.verifiedDeliveries
+      name: Verified
+      type: integer
+    - jsonPath: .status.rejectedDeliveries
+      name: Rejected
+      type: integer
+    - jsonPath: .metadata.creationTimestamp
+      name: Age
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: |-
+          WebhookEndpoint defines a webhook ingestion target whose deliveries are
+          signature-verified, filtered, stored in Postgres, and inspectable or
+          replayable through the add-on's verbs, backend endpoints, MCP tools, and UI.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: |-
+              WebhookEndpointSpec configures how deliveries for an endpoint are verified,
+              filtered, and annotated for routing.
+            properties:
+              displayName:
+                description: DisplayName is a human-friendly name shown in the console.
+                maxLength: 128
+                type: string
+              enabled:
+                default: true
+                description: Enabled controls whether incoming deliveries are accepted.
+                  Defaults to true.
+                type: boolean
+              eventFilter:
+                description: |-
+                  EventFilter lists allowed event types (exact or trailing * wildcard, e.g. invoice.*).
+                  Empty means all event types are accepted.
+                items:
+                  type: string
+                type: array
+              secretRef:
+                description: |-
+                  SecretRef names a Secret in the default namespace labeled
+                  railgrid.ai/owner=webhook-router containing the HMAC signing secret.
+                  Optional when signatureAlgorithm is none.
+                maxLength: 253
+                type: string
+              signatureAlgorithm:
+                default: hmac-sha256
+                description: SignatureAlgorithm controls signature verification (hmac-sha256
+                  or none).
+                enum:
+                - hmac-sha256
+                - none
+                type: string
+              signatureHeader:
+                default: X-Signature-256
+                description: SignatureHeader is the HTTP header carrying the sender's
+                  signature.
+                maxLength: 128
+                type: string
+              source:
+                description: Source is a freeform label describing the sender (e.g.
+                  stripe, github, shopify, custom).
+                maxLength: 64
+                minLength: 1
+                type: string
+              targetNote:
+                description: TargetNote describes where matching events are routed
+                  or gives hints to an assistant.
+                maxLength: 512
+                type: string
+            required:
+            - source
+            type: object
+          status:
+            description: WebhookEndpointStatus reports delivery counters and readiness
+              for a WebhookEndpoint.
+            properties:
+              conditions:
+                items:
+                  description: Condition contains details for one aspect of the current
+                    state of this API Resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        lastTransitionTime is the last time the condition transitioned from one status to another.
+                        This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        message is a human readable message indicating details about the transition.
+                        This may be an empty string.
+                      maxLength: 32768
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        observedGeneration represents the .metadata.generation that the condition was set based upon.
+                        For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      minimum: 0
+                      type: integer
+                    reason:
+                      description: |-
+                        reason contains a programmatic identifier indicating the reason for the condition's last transition.
+                        Producers of specific condition types may define expected values and meanings for this field,
+                        and whether the values are considered a guaranteed API.
+                        The value should be a CamelCase string.
+                        This field may not be empty.
+                      maxLength: 1024
+                      minLength: 1
+                      pattern: ^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$
+                      type: string
+                    status:
+                      description: status of the condition, one of True, False, Unknown.
+                      enum:
+                      - "True"
+                      - "False"
+                      - Unknown
+                      type: string
+                    type:
+                      description: type of condition in CamelCase or in foo.example.com/CamelCase.
+                      maxLength: 316
+                      pattern: ^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - message
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+              lastDeliveryAt:
+                description: LastDeliveryAt is the timestamp of the most recent delivery.
+                format: date-time
+                type: string
+              lastError:
+                description: LastError records the most recent verification or delivery
+                  error message.
+                type: string
+              observedGeneration:
+                description: ObservedGeneration is the last metadata.generation reconciled.
+                format: int64
+                type: integer
+              rejectedDeliveries:
+                description: RejectedDeliveries counts deliveries that failed verification
+                  or were rejected.
+                format: int64
+                type: integer
+              totalDeliveries:
+                description: TotalDeliveries counts all deliveries processed for this
+                  endpoint.
+                format: int64
+                type: integer
+              verifiedDeliveries:
+                description: VerifiedDeliveries counts deliveries that passed verification.
+                format: int64
+                type: integer
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

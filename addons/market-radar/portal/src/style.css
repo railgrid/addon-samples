@@ -1,0 +1,229 @@
+/* Market Radar layout on top of the console's Violet Circuit tokens.
+ * Scoped under .mr-app so nothing leaks into the host console. */
+
+.mr-app {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 72px;
+}
+
+.mr-app .mr-sections {
+  display: grid;
+  gap: 16px;
+}
+
+.mr-app .mr-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.mr-app .mr-search {
+  display: flex;
+  flex: 1 1 260px;
+  gap: 8px;
+  min-width: 220px;
+}
+
+.mr-app .mr-select {
+  min-width: 160px;
+}
+
+.mr-app .mr-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.mr-app .mr-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--color-border-default, #dfdeeb);
+  border-radius: 4px;
+  background: var(--color-surface-raised, #ffffff);
+  color: var(--color-text-secondary, #565975);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.mr-app .mr-chip:hover {
+  background: var(--color-surface-hover, #e3e3ee);
+  color: var(--color-text-primary, #14152a);
+}
+
+.mr-app .mr-chip.is-active {
+  background: var(--color-accent-subtle, rgba(107, 72, 232, 0.1));
+  border-color: var(--color-accent, #6b48e8);
+  color: var(--color-accent, #6b48e8);
+}
+
+.mr-app .mr-chip__count {
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--color-surface-overlay, #eaeaf2);
+  color: var(--color-text-muted, #60637b);
+  font-size: 11px;
+}
+
+.mr-app .mr-chip.is-active .mr-chip__count {
+  background: var(--color-surface-raised, #ffffff);
+  color: var(--color-accent, #6b48e8);
+}
+
+.mr-app .mr-feed-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mr-app .mr-feed-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 6px;
+  background: var(--color-surface-raised, #ffffff);
+}
+
+.mr-app .mr-feed-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-muted, #60637b);
+  font-size: 12px;
+}
+
+.mr-app .mr-feed-item__title {
+  margin: 0;
+  color: var(--color-text-primary, #14152a);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.mr-app .mr-feed-item__link {
+  color: var(--color-text-primary, #14152a);
+  text-decoration: none;
+}
+
+.mr-app .mr-feed-item__link:hover {
+  color: var(--color-accent, #6b48e8);
+  text-decoration: underline;
+}
+
+.mr-app .mr-feed-item__summary {
+  margin: 0;
+  color: var(--color-text-secondary, #565975);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.mr-app .mr-digest-sources {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.mr-app .mr-source-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 6px;
+  background: var(--color-surface-overlay, #eaeaf2);
+  color: var(--color-text-primary, #14152a);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.mr-app .mr-source-tile:hover {
+  background: var(--color-surface-hover, #e3e3ee);
+}
+
+.mr-app .mr-facts {
+  display: grid;
+  gap: 8px 16px;
+  grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+  margin: 0;
+}
+
+.mr-app .mr-facts dt {
+  color: var(--color-text-muted, #60637b);
+  font-size: 12px;
+}
+
+.mr-app .mr-facts dd {
+  color: var(--color-text-primary, #14152a);
+  font-size: 13px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.mr-app .mr-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+}
+
+.mr-app .mr-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mr-app .mr-field-label {
+  color: var(--color-text-secondary, #565975);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.mr-app .mr-field-hint {
+  color: var(--color-text-muted, #60637b);
+  font-size: 12px;
+}
+
+.mr-app .mr-field-error {
+  color: var(--color-danger, #b22a32);
+  font-size: 12px;
+}
+
+.mr-app .mr-error-text {
+  color: var(--color-danger, #b22a32);
+  font-size: 12px;
+}
+
+.mr-app .mr-row-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+}
+
+.mr-app .mr-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.mr-app .mr-empty-feed {
+  padding: 24px 16px;
+  border: 1px dashed var(--color-border-default, #dfdeeb);
+  border-radius: 6px;
+  background: var(--color-surface-overlay, #eaeaf2);
+  color: var(--color-text-secondary, #565975);
+  text-align: center;
+  font-size: 13px;
+}

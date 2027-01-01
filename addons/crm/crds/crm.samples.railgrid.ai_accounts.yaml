@@ -1,0 +1,213 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.16.5
+  name: accounts.crm.samples.railgrid.ai
+spec:
+  group: crm.samples.railgrid.ai
+  names:
+    kind: Account
+    listKind: AccountList
+    plural: accounts
+    singular: account
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .spec.displayName
+      name: Display Name
+      type: string
+    - jsonPath: .spec.tier
+      name: Tier
+      type: string
+    - jsonPath: .spec.healthScore
+      name: Health
+      type: integer
+    - jsonPath: .status.dealCount
+      name: Deals
+      type: integer
+    - jsonPath: .status.openPipelineCents
+      name: Open Pipeline
+      type: integer
+    - jsonPath: .metadata.creationTimestamp
+      name: Age
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: Account represents a customer or prospect organization in the
+          CRM.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: AccountSpec defines the desired attributes of an Account.
+            properties:
+              arrCents:
+                description: ArrCents is the annual recurring revenue in minor currency
+                  units (cents).
+                format: int64
+                minimum: 0
+                type: integer
+              displayName:
+                description: DisplayName is the human-readable company name.
+                maxLength: 200
+                minLength: 1
+                type: string
+              domain:
+                description: Domain is the company's primary web domain (e.g. acme.com).
+                maxLength: 200
+                type: string
+              healthScore:
+                default: 80
+                description: HealthScore measures customer health from 0 (critical)
+                  to 100 (thriving).
+                maximum: 100
+                minimum: 0
+                type: integer
+              industry:
+                description: Industry describes the company's vertical.
+                maxLength: 120
+                type: string
+              notes:
+                description: Notes holds internal account context.
+                maxLength: 4000
+                type: string
+              owner:
+                description: Owner is the account executive or owner name/email.
+                maxLength: 120
+                type: string
+              tags:
+                description: Tags are free-form segmentation labels.
+                items:
+                  type: string
+                maxItems: 32
+                type: array
+              tier:
+                default: mid-market
+                description: Tier classifies the account size segment.
+                enum:
+                - enterprise
+                - mid-market
+                - smb
+                type: string
+            required:
+            - displayName
+            type: object
+          status:
+            description: AccountStatus holds reconciler-computed rollup metrics for
+              an Account.
+            properties:
+              activityCount:
+                description: ActivityCount is the total number of activities recorded
+                  for this Account and its Deals.
+                type: integer
+              conditions:
+                description: Conditions report reconciliation health (Ready).
+                items:
+                  description: Condition contains details for one aspect of the current
+                    state of this API Resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        lastTransitionTime is the last time the condition transitioned from one status to another.
+                        This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        message is a human readable message indicating details about the transition.
+                        This may be an empty string.
+                      maxLength: 32768
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        observedGeneration represents the .metadata.generation that the condition was set based upon.
+                        For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      minimum: 0
+                      type: integer
+                    reason:
+                      description: |-
+                        reason contains a programmatic identifier indicating the reason for the condition's last transition.
+                        Producers of specific condition types may define expected values and meanings for this field,
+                        and whether the values are considered a guaranteed API.
+                        The value should be a CamelCase string.
+                        This field may not be empty.
+                      maxLength: 1024
+                      minLength: 1
+                      pattern: ^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$
+                      type: string
+                    status:
+                      description: status of the condition, one of True, False, Unknown.
+                      enum:
+                      - "True"
+                      - "False"
+                      - Unknown
+                      type: string
+                    type:
+                      description: type of condition in CamelCase or in foo.example.com/CamelCase.
+                      maxLength: 316
+                      pattern: ^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - message
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+              contactCount:
+                description: ContactCount is the total number of Contacts linked to
+                  this Account.
+                type: integer
+              dealCount:
+                description: DealCount is the total number of Deals linked to this
+                  Account.
+                type: integer
+              lastActivityAt:
+                description: LastActivityAt is the timestamp of the most recent recorded
+                  activity.
+                format: date-time
+                type: string
+              observedGeneration:
+                description: ObservedGeneration is the last spec generation reconciled.
+                format: int64
+                type: integer
+              openPipelineCents:
+                description: OpenPipelineCents is the sum of amountCents across open
+                  Deals.
+                format: int64
+                type: integer
+              wonRevenueCents:
+                description: WonRevenueCents is the sum of amountCents across closed-won
+                  Deals.
+                format: int64
+                type: integer
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

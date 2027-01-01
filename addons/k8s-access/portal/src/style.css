@@ -1,0 +1,224 @@
+/* Scoped styles for the k8s-access add-on on top of the Railgrid Console
+ * design tokens (light theme default). Every rule is scoped under .k8s-access-app. */
+
+.k8s-access-app {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 72px;
+}
+
+.k8s-access-app .ka-sections {
+  display: grid;
+  gap: 16px;
+}
+
+.k8s-access-app .ka-kpi-row {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+.k8s-access-app .ka-kpi-card {
+  background: var(--color-surface-raised, #ffffff);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+}
+
+.k8s-access-app .ka-tabs {
+  border-bottom: 1px solid var(--color-border-subtle, #e7e6f1);
+  display: flex;
+  gap: 6px;
+  padding-bottom: 0;
+}
+
+.k8s-access-app .ka-tab {
+  align-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: 2px solid transparent;
+  border-radius: 4px 4px 0 0;
+  color: var(--color-text-secondary, #565975);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 500;
+  gap: 6px;
+  margin-bottom: -1px;
+  padding: 8px 12px;
+}
+
+.k8s-access-app .ka-tab:hover {
+  background: var(--color-surface-hover, #e3e3ee);
+  color: var(--color-text-primary, #14152a);
+}
+
+.k8s-access-app .ka-tab--active {
+  border-bottom-color: var(--color-accent, #6b48e8);
+  color: var(--color-accent, #6b48e8);
+}
+
+.k8s-access-app .ka-tab-count {
+  background: var(--color-surface-overlay, #eaeaf2);
+  border-radius: 3px;
+  color: var(--color-text-secondary, #565975);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  padding: 1px 6px;
+}
+
+.k8s-access-app .ka-tab--active .ka-tab-count {
+  background: var(--color-accent-subtle, rgba(107, 72, 232, 0.1));
+  color: var(--color-accent, #6b48e8);
+}
+
+.k8s-access-app .ka-facts {
+  display: grid;
+  gap: 8px 16px;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  margin: 0;
+}
+
+.k8s-access-app .ka-facts dt {
+  color: var(--color-text-muted, #60637b);
+  font-size: 12px;
+}
+
+.k8s-access-app .ka-facts dd {
+  color: var(--color-text-primary, #14152a);
+  font-size: 13px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.k8s-access-app .ka-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.k8s-access-app .ka-field-label {
+  color: var(--color-text-secondary, #565975);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.k8s-access-app .ka-field-hint {
+  color: var(--color-text-muted, #60637b);
+  font-size: 12px;
+}
+
+.k8s-access-app .ka-field-error {
+  color: var(--color-danger, #b22a32);
+  font-size: 12px;
+}
+
+.k8s-access-app .ka-row-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.k8s-access-app .ka-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.k8s-access-app .ka-ttl {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.k8s-access-app .ka-ttl--active {
+  color: var(--color-success, #067246);
+  font-weight: 600;
+}
+
+.k8s-access-app .ka-ttl--expired {
+  color: var(--color-danger, #b22a32);
+}
+
+.k8s-access-app .ka-risk {
+  border-radius: 3px;
+  display: inline-flex;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 2px 7px;
+  text-transform: uppercase;
+}
+
+.k8s-access-app .ka-risk--low {
+  background: var(--color-surface-overlay, #eaeaf2);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  color: var(--color-success, #067246);
+}
+
+.k8s-access-app .ka-risk--medium {
+  background: var(--color-surface-overlay, #eaeaf2);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  color: var(--color-warning, #8f5500);
+}
+
+.k8s-access-app .ka-risk--high {
+  background: var(--color-surface-overlay, #eaeaf2);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  color: var(--color-danger, #b22a32);
+}
+
+.k8s-access-app .ka-decision-card {
+  background: var(--color-surface-raised, #ffffff);
+  border: 1px solid var(--color-border-default, #dfdeeb);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+}
+
+.k8s-access-app .ka-decision-header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.k8s-access-app .ka-decision-title {
+  color: var(--color-text-primary, #14152a);
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.k8s-access-app .ka-decision-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.k8s-access-app .ka-two-col {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.k8s-access-app .ka-textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.k8s-access-app .ka-switch-row {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}

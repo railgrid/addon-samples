@@ -1,0 +1,124 @@
+name: Build oncall
+
+# Checks the oncall sample add-on (generated code up to date, vet, tests,
+# and its pages' typecheck and tests), then builds and pushes its image from
+# addons/oncall/Dockerfile. Pushes run on main (latest + sha-<commit>) and on
+# oncall/v* tags (<tag> + latest); PRs run the checks only.
+#
+# The image is ghcr.io/<owner>/<repo>/oncall/addon. Railgrid finds a commit's
+# build as the repository's package "<repo>/oncall/addon" tagged
+# sha-<full commit sha>; keep that shape.
+on:
+  push:
+    branches: [main]
+    tags: ["oncall/v*"]
+    paths:
+      - "addons/oncall/**"
+      - ".github/workflows/build-oncall.yaml"
+  pull_request:
+    paths:
+      - "addons/oncall/**"
+      - ".github/workflows/build-oncall.yaml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  check:
+    name: Check oncall
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: addons/oncall
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: addon
+          POSTGRES_PASSWORD: addon
+          POSTGRES_DB: addon
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U addon"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      RAILGRID_TEST_POSTGRES_URL: postgres://addon:addon@localhost:5432/addon?sslmode=disable
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: addons/oncall/go.mod
+          cache-dependency-path: addons/oncall/go.sum
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: addons/oncall/portal/package-lock.json
+
+      - name: Generated code is up to date
+        run: make verify-generate
+
+      - name: Vet
+        run: make vet
+
+      - name: Test
+        run: make test
+
+      - name: Build
+        run: make build
+
+  build:
+    name: Build oncall image
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Compute image coordinates
+        id: image
+        shell: bash
+        run: |
+          repo="${GITHUB_REPOSITORY,,}"
+          echo "name=ghcr.io/${repo}/oncall/addon" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            echo "tag=${GITHUB_REF_NAME#oncall/}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=sha-${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          context: addons/oncall
+          file: addons/oncall/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          cache-from: type=registry,ref=${{ steps.image.outputs.name }}:buildcache
+          cache-to: type=registry,ref=${{ steps.image.outputs.name }}:buildcache,mode=max
+          tags: |
+            ${{ steps.image.outputs.name }}:${{ steps.image.outputs.tag }}
+            ${{ steps.image.outputs.name }}:latest

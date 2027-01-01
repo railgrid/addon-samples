@@ -1,0 +1,202 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.16.5
+  name: objectives.okrs.samples.railgrid.ai
+spec:
+  group: okrs.samples.railgrid.ai
+  names:
+    kind: Objective
+    listKind: ObjectiveList
+    plural: objectives
+    shortNames:
+    - obj
+    singular: objective
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .spec.title
+      name: Title
+      type: string
+    - jsonPath: .spec.cycleRef
+      name: Cycle
+      type: string
+    - jsonPath: .spec.level
+      name: Level
+      type: string
+    - jsonPath: .spec.team
+      name: Team
+      type: string
+    - jsonPath: .spec.state
+      name: State
+      type: string
+    - jsonPath: .status.progressPct
+      name: Progress
+      type: integer
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: Objective is a strategic goal within a Cycle.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: ObjectiveSpec defines a qualitative goal aligned to a cycle
+              and optional parent objective.
+            properties:
+              cycleRef:
+                description: CycleRef is the object name of the Cycle this objective
+                  belongs to.
+                minLength: 1
+                type: string
+              description:
+                description: Description elaborates why this objective matters.
+                maxLength: 4000
+                type: string
+              level:
+                default: team
+                description: Level places the objective in the alignment hierarchy.
+                enum:
+                - company
+                - department
+                - team
+                type: string
+              owner:
+                description: Owner is the accountable person (email or handle).
+                maxLength: 200
+                type: string
+              parentObjectiveRef:
+                description: ParentObjectiveRef optionally links this objective beneath
+                  a higher-level objective.
+                type: string
+              state:
+                default: on_track
+                description: State is the owner-declared status of the objective.
+                enum:
+                - on_track
+                - at_risk
+                - behind
+                - completed
+                - cancelled
+                type: string
+              team:
+                description: Team is the owning team or department name.
+                maxLength: 120
+                type: string
+              title:
+                description: Title is the concise objective statement.
+                maxLength: 240
+                minLength: 1
+                type: string
+            required:
+            - cycleRef
+            - title
+            type: object
+          status:
+            description: ObjectiveStatus reports the rolled-up progress of an objective's
+              key results.
+            properties:
+              conditions:
+                description: Conditions report readiness and rollup errors.
+                items:
+                  description: Condition contains details for one aspect of the current
+                    state of this API Resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        lastTransitionTime is the last time the condition transitioned from one status to another.
+                        This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        message is a human readable message indicating details about the transition.
+                        This may be an empty string.
+                      maxLength: 32768
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        observedGeneration represents the .metadata.generation that the condition was set based upon.
+                        For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      minimum: 0
+                      type: integer
+                    reason:
+                      description: |-
+                        reason contains a programmatic identifier indicating the reason for the condition's last transition.
+                        Producers of specific condition types may define expected values and meanings for this field,
+                        and whether the values are considered a guaranteed API.
+                        The value should be a CamelCase string.
+                        This field may not be empty.
+                      maxLength: 1024
+                      minLength: 1
+                      pattern: ^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$
+                      type: string
+                    status:
+                      description: status of the condition, one of True, False, Unknown.
+                      enum:
+                      - "True"
+                      - "False"
+                      - Unknown
+                      type: string
+                    type:
+                      description: type of condition in CamelCase or in foo.example.com/CamelCase.
+                      maxLength: 316
+                      pattern: ^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - message
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              confidence:
+                description: Confidence is rolled up from child key results (high,
+                  medium, low).
+                type: string
+              keyResultCount:
+                description: KeyResultCount is the number of key results linked to
+                  this objective.
+                format: int32
+                type: integer
+              lastCheckinAt:
+                description: LastCheckinAt is the timestamp of the most recent check-in
+                  across child KRs.
+                format: date-time
+                type: string
+              observedGeneration:
+                description: ObservedGeneration is the last spec generation observed
+                  by the reconciler.
+                format: int64
+                type: integer
+              progressPct:
+                description: ProgressPct is the weighted average progress (0..100)
+                  rolled up from child KRs.
+                format: int32
+                type: integer
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

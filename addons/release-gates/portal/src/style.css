@@ -1,0 +1,274 @@
+/* Layout styles for the release-gates add-on, scoped under .rg-app.
+ * Uses semantic console tokens with light-theme fallbacks so both light
+ * (default) and dark console themes stay sharp and readable. */
+
+.rg-app {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 72px;
+}
+
+.rg-app .rg-sections {
+  display: grid;
+  gap: 16px;
+}
+
+.rg-app .rg-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  background: var(--color-surface-raised, #ffffff);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-left: 3px solid var(--color-border-default, #dfdeeb);
+  border-radius: 6px;
+}
+
+.rg-app .rg-banner--open {
+  border-left-color: var(--color-success, #067246);
+}
+
+.rg-app .rg-banner--blocked {
+  border-left-color: var(--color-danger, #b22a32);
+}
+
+.rg-app .rg-banner--scheduled {
+  border-left-color: var(--color-warning, #8f5500);
+}
+
+.rg-app .rg-banner__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.rg-app .rg-banner__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-primary, #14152a);
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.rg-app .rg-banner__text {
+  color: var(--color-text-secondary, #565975);
+  font-size: 13px;
+  margin: 0;
+}
+
+.rg-app .rg-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.rg-app .rg-kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  background: var(--color-surface-raised, #ffffff);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 6px;
+}
+
+.rg-app .rg-kpi-value {
+  color: var(--color-text-primary, #14152a);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.rg-app .rg-kpi-meta {
+  color: var(--color-text-muted, #60637b);
+  font-size: 12px;
+}
+
+.rg-app .rg-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 20px;
+  background: var(--color-surface-raised, #ffffff);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 6px;
+}
+
+.rg-app .rg-panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.rg-app .rg-panel__title {
+  color: var(--color-text-primary, #14152a);
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.rg-app .rg-panel__description {
+  color: var(--color-text-secondary, #565975);
+  font-size: 12px;
+  margin: 2px 0 0;
+}
+
+.rg-app .rg-inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.rg-app .rg-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.rg-app .rg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.rg-app .rg-field--grow {
+  flex: 1 1 200px;
+}
+
+.rg-app .rg-field--full {
+  grid-column: 1 / -1;
+}
+
+.rg-app .rg-field-label {
+  color: var(--color-text-secondary, #565975);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.rg-app .rg-field-hint {
+  color: var(--color-text-muted, #60637b);
+  font-size: 11px;
+}
+
+.rg-app .rg-field-error {
+  color: var(--color-danger, #b22a32);
+  font-size: 12px;
+}
+
+.rg-app .rg-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.rg-app .rg-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid var(--color-border-subtle, #e7e6f1);
+  padding-bottom: 8px;
+}
+
+.rg-app .rg-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: transparent;
+  color: var(--color-text-secondary, #565975);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.rg-app .rg-tab:hover {
+  background: var(--color-surface-hover, #e3e3ee);
+  color: var(--color-text-primary, #14152a);
+}
+
+.rg-app .rg-tab--active {
+  background: var(--color-accent-subtle, rgba(107, 72, 232, 0.1));
+  color: var(--color-accent, #6b48e8);
+  border-color: var(--color-accent, #6b48e8);
+}
+
+.rg-app .rg-tab__count {
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--color-surface-overlay, #eaeaf2);
+  color: var(--color-text-secondary, #565975);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.rg-app .rg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.rg-app .rg-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--color-surface-overlay, #eaeaf2);
+  color: var(--color-text-primary, #14152a);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.rg-app .rg-facts {
+  display: grid;
+  gap: 8px 16px;
+  grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+  margin: 0;
+}
+
+.rg-app .rg-facts dt {
+  color: var(--color-text-muted, #60637b);
+  font-size: 12px;
+}
+
+.rg-app .rg-facts dd {
+  color: var(--color-text-primary, #14152a);
+  font-size: 13px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.rg-app .rg-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.rg-app .rg-muted {
+  color: var(--color-text-muted, #60637b);
+  font-size: 12px;
+}
+
+.rg-app .rg-decision-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--color-surface-overlay, #eaeaf2);
+  border: 1px solid var(--color-border-default, #dfdeeb);
+  border-radius: 6px;
+}

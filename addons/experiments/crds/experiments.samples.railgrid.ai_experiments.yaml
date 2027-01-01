@@ -1,0 +1,305 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.16.5
+  name: experiments.experiments.samples.railgrid.ai
+spec:
+  group: experiments.samples.railgrid.ai
+  names:
+    kind: Experiment
+    listKind: ExperimentList
+    plural: experiments
+    singular: experiment
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .spec.state
+      name: State
+      type: string
+    - jsonPath: .spec.trafficAllocationPct
+      name: Allocation
+      type: integer
+    - jsonPath: .status.totalExposures
+      name: Exposures
+      type: integer
+    - jsonPath: .status.bestLiftPct
+      name: Lift
+      type: string
+    - jsonPath: .status.significant
+      name: Significant
+      type: boolean
+    - jsonPath: .metadata.creationTimestamp
+      name: Age
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Experiment represents a controlled A/B or multivariate test with deterministic
+          SHA-256 traffic bucketing and frequentist two-proportion z-test statistics.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: ExperimentSpec configures an experiment's hypothesis, bucketing,
+              and lifecycle.
+            properties:
+              concludedAt:
+                description: ConcludedAt records when the experiment was concluded.
+                format: date-time
+                type: string
+              conclusionNotes:
+                description: ConclusionNotes summarizes the final decision and learnings.
+                maxLength: 2048
+                type: string
+              confidenceLevel:
+                description: ConfidenceLevel is the statistical confidence level (e.g.
+                  0.95 for alpha=0.05).
+                type: number
+              displayName:
+                description: DisplayName is the human-readable experiment title.
+                maxLength: 128
+                minLength: 1
+                type: string
+              featureFlagKey:
+                description: FeatureFlagKey optionally records the feature flag key
+                  controlled by this experiment.
+                maxLength: 128
+                type: string
+              guardrailMetricRefs:
+                description: GuardrailMetricRefs lists guardrail MetricDefinition
+                  names monitored for regressions.
+                items:
+                  type: string
+                maxItems: 20
+                type: array
+              hashSalt:
+                description: HashSalt isolates deterministic subject hashing from
+                  other experiments.
+                maxLength: 128
+                type: string
+              hypothesis:
+                description: Hypothesis states the expected behavioral or metric impact.
+                maxLength: 2048
+                type: string
+              linkedDocumentRef:
+                description: LinkedDocumentRef optionally records the worksuite.railgrid.ai
+                  Document containing the published readout.
+                maxLength: 253
+                type: string
+              linkedWorkItemRef:
+                description: LinkedWorkItemRef optionally records the factory.providers.railgrid.ai
+                  WorkItem created for rollout or flag cleanup.
+                maxLength: 253
+                type: string
+              owner:
+                description: Owner identifies the team or engineer accountable for
+                  the experiment.
+                maxLength: 128
+                type: string
+              primaryMetricRef:
+                description: PrimaryMetricRef is the name of the primary MetricDefinition.
+                maxLength: 128
+                minLength: 1
+                type: string
+              repositoryRef:
+                description: RepositoryRef optionally links this experiment to a code.railgrid.ai
+                  Repository.
+                maxLength: 253
+                type: string
+              secondaryMetricRefs:
+                description: SecondaryMetricRefs lists guardrail or secondary MetricDefinition
+                  names.
+                items:
+                  type: string
+                type: array
+              startedAt:
+                description: StartedAt records when the experiment entered running
+                  state.
+                format: date-time
+                type: string
+              state:
+                default: draft
+                description: State is the lifecycle stage of the experiment.
+                enum:
+                - draft
+                - running
+                - paused
+                - concluded
+                type: string
+              tags:
+                description: Tags categorize experiments for filtering in the console.
+                items:
+                  type: string
+                maxItems: 20
+                type: array
+              targetSampleSize:
+                description: TargetSampleSize is the desired total exposures before
+                  making a ship decision.
+                minimum: 0
+                type: integer
+              trafficAllocationPct:
+                default: 100
+                description: TrafficAllocationPct is the percentage of subjects eligible
+                  to enter the experiment (1..100).
+                maximum: 100
+                minimum: 1
+                type: integer
+              variants:
+                description: Variants defines the experiment arms and their relative
+                  weights.
+                items:
+                  description: VariantSpec defines one arm of an experiment.
+                  properties:
+                    isControl:
+                      description: IsControl marks this variant as the baseline for
+                        lift and significance calculations.
+                      type: boolean
+                    key:
+                      description: Key is the stable identifier returned by deterministic
+                        bucketing and stored in events.
+                      maxLength: 64
+                      minLength: 1
+                      type: string
+                    name:
+                      description: Name is the human-readable variant label.
+                      maxLength: 128
+                      minLength: 1
+                      type: string
+                    weight:
+                      description: Weight is the relative traffic allocation weight
+                        for this variant.
+                      maximum: 10000
+                      minimum: 1
+                      type: integer
+                  required:
+                  - key
+                  - name
+                  - weight
+                  type: object
+                maxItems: 20
+                minItems: 2
+                type: array
+                x-kubernetes-list-map-keys:
+                - key
+                x-kubernetes-list-type: map
+              winningVariant:
+                description: WinningVariant records the chosen variant key upon conclusion.
+                type: string
+            required:
+            - displayName
+            - primaryMetricRef
+            - variants
+            type: object
+          status:
+            description: ExperimentStatus summarizes live exposure, conversion, and
+              statistical results.
+            properties:
+              bestLiftPct:
+                description: BestLiftPct is the formatted relative lift percentage
+                  of the best treatment variant (e.g. "+14.2%").
+                type: string
+              conditions:
+                items:
+                  description: Condition contains details for one aspect of the current
+                    state of this API Resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        lastTransitionTime is the last time the condition transitioned from one status to another.
+                        This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        message is a human readable message indicating details about the transition.
+                        This may be an empty string.
+                      maxLength: 32768
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        observedGeneration represents the .metadata.generation that the condition was set based upon.
+                        For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      minimum: 0
+                      type: integer
+                    reason:
+                      description: |-
+                        reason contains a programmatic identifier indicating the reason for the condition's last transition.
+                        Producers of specific condition types may define expected values and meanings for this field,
+                        and whether the values are considered a guaranteed API.
+                        The value should be a CamelCase string.
+                        This field may not be empty.
+                      maxLength: 1024
+                      minLength: 1
+                      pattern: ^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$
+                      type: string
+                    status:
+                      description: status of the condition, one of True, False, Unknown.
+                      enum:
+                      - "True"
+                      - "False"
+                      - Unknown
+                      type: string
+                    type:
+                      description: type of condition in CamelCase or in foo.example.com/CamelCase.
+                      maxLength: 316
+                      pattern: ^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - message
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+              observedGeneration:
+                description: ObservedGeneration is the last metadata.generation reconciled.
+                format: int64
+                type: integer
+              pValue:
+                description: PValue is the formatted two-sided p-value for the best
+                  treatment variant (e.g. "0.0021").
+                type: string
+              significant:
+                description: Significant is True when at least one treatment variant
+                  achieves statistical significance.
+                type: boolean
+              totalConversions:
+                description: TotalConversions is the total recorded conversion events
+                  across all variants.
+                format: int64
+                type: integer
+              totalExposures:
+                description: TotalExposures is the total recorded exposure events
+                  across all variants.
+                format: int64
+                type: integer
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

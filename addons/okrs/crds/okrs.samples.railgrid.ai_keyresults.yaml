@@ -1,0 +1,227 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.16.5
+  name: keyresults.okrs.samples.railgrid.ai
+spec:
+  group: okrs.samples.railgrid.ai
+  names:
+    kind: KeyResult
+    listKind: KeyResultList
+    plural: keyresults
+    shortNames:
+    - kr
+    singular: keyresult
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .spec.title
+      name: Title
+      type: string
+    - jsonPath: .spec.objectiveRef
+      name: Objective
+      type: string
+    - jsonPath: .spec.metricType
+      name: Metric
+      type: string
+    - jsonPath: .spec.currentValue
+      name: Current
+      type: integer
+    - jsonPath: .spec.targetValue
+      name: Target
+      type: integer
+    - jsonPath: .status.progressPct
+      name: Progress
+      type: integer
+    - jsonPath: .status.status
+      name: Status
+      type: string
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: KeyResult is a quantitative outcome attached to an Objective.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: KeyResultSpec defines a measurable outcome attached to an
+              Objective.
+            properties:
+              confidence:
+                default: medium
+                description: Confidence is the owner's latest confidence rating.
+                enum:
+                - high
+                - medium
+                - low
+                type: string
+              currentValue:
+                description: CurrentValue is the latest reported integer value.
+                format: int64
+                type: integer
+              cycleRef:
+                description: CycleRef is the object name of the Cycle this KR belongs
+                  to.
+                minLength: 1
+                type: string
+              metricType:
+                default: number
+                description: MetricType defines how start/target/current integer values
+                  are formatted and scored.
+                enum:
+                - number
+                - percent
+                - currency_cents
+                - boolean
+                type: string
+              notes:
+                description: Notes holds optional guidance or measurement notes.
+                maxLength: 2000
+                type: string
+              objectiveRef:
+                description: ObjectiveRef is the object name of the parent Objective.
+                minLength: 1
+                type: string
+              owner:
+                description: Owner is the accountable person for checking in this
+                  KR.
+                maxLength: 200
+                type: string
+              startValue:
+                description: StartValue is the baseline integer value (cents for currency_cents,
+                  0/1 for boolean).
+                format: int64
+                type: integer
+              targetValue:
+                description: TargetValue is the goal integer value. May be less than
+                  StartValue for decreasing targets.
+                format: int64
+                type: integer
+              title:
+                description: Title is the measurable outcome statement.
+                maxLength: 240
+                minLength: 1
+                type: string
+              weight:
+                default: 1
+                description: Weight scales this KR's contribution to its parent objective's
+                  progress rollup.
+                format: int32
+                maximum: 100
+                minimum: 1
+                type: integer
+            required:
+            - currentValue
+            - cycleRef
+            - objectiveRef
+            - startValue
+            - targetValue
+            - title
+            type: object
+          status:
+            description: KeyResultStatus reports computed progress and check-in history
+              stats for a KR.
+            properties:
+              checkinCount:
+                description: CheckinCount is the total number of immutable check-in
+                  rows recorded in Postgres.
+                format: int32
+                type: integer
+              conditions:
+                description: Conditions report readiness and persistence errors.
+                items:
+                  description: Condition contains details for one aspect of the current
+                    state of this API Resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        lastTransitionTime is the last time the condition transitioned from one status to another.
+                        This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        message is a human readable message indicating details about the transition.
+                        This may be an empty string.
+                      maxLength: 32768
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        observedGeneration represents the .metadata.generation that the condition was set based upon.
+                        For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      minimum: 0
+                      type: integer
+                    reason:
+                      description: |-
+                        reason contains a programmatic identifier indicating the reason for the condition's last transition.
+                        Producers of specific condition types may define expected values and meanings for this field,
+                        and whether the values are considered a guaranteed API.
+                        The value should be a CamelCase string.
+                        This field may not be empty.
+                      maxLength: 1024
+                      minLength: 1
+                      pattern: ^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$
+                      type: string
+                    status:
+                      description: status of the condition, one of True, False, Unknown.
+                      enum:
+                      - "True"
+                      - "False"
+                      - Unknown
+                      type: string
+                    type:
+                      description: type of condition in CamelCase or in foo.example.com/CamelCase.
+                      maxLength: 316
+                      pattern: ^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - message
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              lastCheckinAt:
+                description: LastCheckinAt is the timestamp of the latest check-in
+                  row.
+                format: date-time
+                type: string
+              observedGeneration:
+                description: ObservedGeneration is the last spec generation observed
+                  by the reconciler.
+                format: int64
+                type: integer
+              progressPct:
+                description: ProgressPct is the computed progress percentage (0..100).
+                format: int32
+                type: integer
+              status:
+                description: Status is derived from progress versus elapsed cycle
+                  pace (on_track, at_risk, behind, completed).
+                type: string
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

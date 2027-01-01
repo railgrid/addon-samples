@@ -1,0 +1,222 @@
+/* Scoped styles for the oncall add-on micro-frontend.
+ * All tokens use Railgrid Console's Violet Circuit semantic variables with
+ * light-theme fallbacks. Every rule is scoped under .oc-app. */
+
+.oc-app {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 72px;
+}
+
+.oc-app .oc-sections {
+  display: grid;
+  gap: 16px;
+}
+
+.oc-app .oc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.oc-app .oc-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  background: var(--color-surface-overlay, #eaeaf2);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 4px;
+}
+
+.oc-app .oc-tab {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text-secondary, #565975);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.oc-app .oc-tab:hover {
+  color: var(--color-text-primary, #14152a);
+  background: var(--color-surface-hover, #e3e3ee);
+}
+
+.oc-app .oc-tab--active {
+  background: var(--color-surface-raised, #ffffff);
+  border-color: var(--color-border-default, #dfdeeb);
+  color: var(--color-text-primary, #14152a);
+}
+
+.oc-app .oc-filter-select {
+  min-width: 160px;
+}
+
+.oc-app .oc-facts {
+  display: grid;
+  gap: 8px 16px;
+  grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+  margin: 0;
+}
+
+.oc-app .oc-facts dt {
+  color: var(--color-text-muted, #60637b);
+  font-size: 12px;
+}
+
+.oc-app .oc-facts dd {
+  color: var(--color-text-primary, #14152a);
+  font-size: 13px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.oc-app .oc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.oc-app .oc-field-label {
+  color: var(--color-text-secondary, #565975);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.oc-app .oc-field-hint {
+  color: var(--color-text-muted, #60637b);
+  font-size: 12px;
+  margin: 0;
+}
+
+.oc-app .oc-field-error {
+  color: var(--color-danger, #b22a32);
+  font-size: 12px;
+}
+
+.oc-app .oc-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.oc-app .oc-action-panel {
+  background: var(--color-surface-raised, #ffffff);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 6px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.oc-app .oc-action-panel__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary, #14152a);
+}
+
+.oc-app .oc-action-panel__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.oc-app .oc-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.oc-app .oc-timeline-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--color-surface-overlay, #eaeaf2);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 4px;
+}
+
+.oc-app .oc-timeline-item__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--color-text-muted, #60637b);
+}
+
+.oc-app .oc-timeline-item__actor {
+  color: var(--color-text-secondary, #565975);
+  font-weight: 500;
+}
+
+.oc-app .oc-timeline-item__msg {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-primary, #14152a);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.oc-app .oc-postmortem {
+  margin: 0;
+  padding: 12px;
+  background: var(--color-surface-overlay, #eaeaf2);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--color-text-primary, #14152a);
+}
+
+.oc-app .oc-note-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border-subtle, #e7e6f1);
+}
+
+.oc-app .oc-inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.oc-app .oc-form-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.oc-app .oc-empty-hint {
+  color: var(--color-text-muted, #60637b);
+  font-size: 13px;
+  margin: 0;
+}
+
+.oc-app .oc-sev-badge {
+  border-radius: 3px;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 600;
+}

@@ -1,0 +1,109 @@
+name: Build release-gates
+
+# Checks the release-gates sample add-on (generated code up to date, vet, tests,
+# and its pages' typecheck and tests), then builds and pushes its image from
+# addons/release-gates/Dockerfile. Pushes run on main (latest + sha-<commit>) and on
+# release-gates/v* tags (<tag> + latest); PRs run the checks only.
+#
+# The image is ghcr.io/<owner>/<repo>/release-gates/addon. Railgrid finds a commit's
+# build as the repository's package "<repo>/release-gates/addon" tagged
+# sha-<full commit sha>; keep that shape.
+on:
+  push:
+    branches: [main]
+    tags: ["release-gates/v*"]
+    paths:
+      - "addons/release-gates/**"
+      - ".github/workflows/build-release-gates.yaml"
+  pull_request:
+    paths:
+      - "addons/release-gates/**"
+      - ".github/workflows/build-release-gates.yaml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  check:
+    name: Check release-gates
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: addons/release-gates
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: addons/release-gates/go.mod
+          cache-dependency-path: addons/release-gates/go.sum
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: addons/release-gates/portal/package-lock.json
+
+      - name: Generated code is up to date
+        run: make verify-generate
+
+      - name: Vet
+        run: make vet
+
+      - name: Test
+        run: make test
+
+      - name: Build
+        run: make build
+
+  build:
+    name: Build release-gates image
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Compute image coordinates
+        id: image
+        shell: bash
+        run: |
+          repo="${GITHUB_REPOSITORY,,}"
+          echo "name=ghcr.io/${repo}/release-gates/addon" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            echo "tag=${GITHUB_REF_NAME#release-gates/}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=sha-${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          context: addons/release-gates
+          file: addons/release-gates/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          cache-from: type=registry,ref=${{ steps.image.outputs.name }}:buildcache
+          cache-to: type=registry,ref=${{ steps.image.outputs.name }}:buildcache,mode=max
+          tags: |
+            ${{ steps.image.outputs.name }}:${{ steps.image.outputs.tag }}
+            ${{ steps.image.outputs.name }}:latest

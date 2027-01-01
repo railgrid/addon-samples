@@ -1,0 +1,288 @@
+/* Scoped styles for the analytics add-on, built on Console Violet Circuit
+ * light-first tokens. Every rule is scoped under .an-app. */
+
+.an-app {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 72px;
+}
+
+.an-app .an-sections {
+  display: grid;
+  gap: 16px;
+}
+
+.an-app .an-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.an-app .an-kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  background: var(--color-surface-raised, #ffffff);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 6px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.an-app .an-kpi-card:hover {
+  border-color: var(--color-accent, #6b48e8);
+  background: var(--color-surface-hover, #e3e3ee);
+}
+
+.an-app .an-kpi-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.an-app .an-kpi-card__label {
+  color: var(--color-text-secondary, #565975);
+  font-size: 12px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.an-app .an-kpi-card__value {
+  color: var(--color-text-primary, #14152a);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.an-app .an-kpi-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--color-text-muted, #60637b);
+}
+
+.an-app .an-delta {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  background: var(--color-surface-overlay, #eaeaf2);
+  color: var(--color-text-secondary, #565975);
+}
+
+.an-app .an-delta--positive {
+  color: var(--color-success, #067246);
+  background: rgba(6, 114, 70, 0.08);
+  border-color: rgba(6, 114, 70, 0.2);
+}
+
+.an-app .an-delta--negative {
+  color: var(--color-danger, #b22a32);
+  background: rgba(178, 42, 50, 0.08);
+  border-color: rgba(178, 42, 50, 0.2);
+}
+
+.an-app .an-facts {
+  display: grid;
+  gap: 8px 16px;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  margin: 0;
+}
+
+.an-app .an-facts dt {
+  color: var(--color-text-muted, #60637b);
+  font-size: 12px;
+}
+
+.an-app .an-facts dd {
+  color: var(--color-text-primary, #14152a);
+  font-size: 13px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.an-app .an-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.an-app .an-field-label {
+  color: var(--color-text-secondary, #565975);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.an-app .an-field-hint {
+  color: var(--color-text-muted, #60637b);
+  font-size: 12px;
+}
+
+.an-app .an-field-error {
+  color: var(--color-danger, #b22a32);
+  font-size: 12px;
+}
+
+.an-app .an-builder-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.an-app .an-builder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.an-app .an-result-box {
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--color-surface-overlay, #eaeaf2);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 6px;
+}
+
+.an-app .an-result-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.an-app .an-result-headline {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.an-app .an-result-headline strong {
+  font-size: 26px;
+  color: var(--color-text-primary, #14152a);
+}
+
+.an-app .an-bars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14px, 1fr));
+  align-items: end;
+  gap: 4px;
+  height: 150px;
+  padding: 8px 4px 0;
+  border-bottom: 1px solid var(--color-border-default, #dfdeeb);
+}
+
+.an-app .an-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 4px;
+}
+
+.an-app .an-bar {
+  width: 100%;
+  min-height: 4px;
+  background: var(--color-accent, #6b48e8);
+  border-radius: 3px 3px 0 0;
+}
+
+.an-app .an-funnel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.an-app .an-funnel-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 180px) minmax(0, 1fr) 120px;
+  align-items: center;
+  gap: 12px;
+}
+
+.an-app .an-funnel-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-primary, #14152a);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.an-app .an-funnel-track {
+  height: 22px;
+  background: var(--color-surface-raised, #ffffff);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.an-app .an-funnel-fill {
+  height: 100%;
+  background: var(--color-accent, #6b48e8);
+}
+
+.an-app .an-funnel-stats {
+  font-size: 12px;
+  color: var(--color-text-secondary, #565975);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.an-app .an-retention-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.an-app .an-retention-table th,
+.an-app .an-retention-table td {
+  padding: 6px 8px;
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  text-align: center;
+}
+
+.an-app .an-retention-table th {
+  color: var(--color-text-secondary, #565975);
+  background: var(--color-surface-raised, #ffffff);
+  font-weight: 500;
+}
+
+.an-app .an-retention-cell {
+  color: var(--color-text-primary, #14152a);
+  font-weight: 500;
+}
+
+.an-app .an-variant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.an-app .an-variant-card {
+  padding: 10px 12px;
+  background: var(--color-surface-raised, #ffffff);
+  border: 1px solid var(--color-border-subtle, #e7e6f1);
+  border-radius: 4px;
+}
+
+.an-app .an-row-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
