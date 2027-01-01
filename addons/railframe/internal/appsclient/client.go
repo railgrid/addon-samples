@@ -227,12 +227,39 @@ func parseProject(obj *unstructured.Unstructured) *ProjectInfo {
 	return info
 }
 
+// EnsureStudio ensures the workspace's singleton apps Studio ("studio") exists
+// before invoking studios/create-project. It is safe to call repeatedly.
+func EnsureStudio(ctx context.Context, dyn dynamic.Interface) error {
+	_, err := dyn.Resource(StudiosGVR).Get(ctx, "studio", metav1.GetOptions{})
+	if err == nil {
+		return nil
+	}
+	if !apierrors.IsNotFound(err) {
+		return fmt.Errorf("get Studio %q: %w", "studio", err)
+	}
+	obj := &unstructured.Unstructured{
+		Object: map[string]any{
+			"apiVersion": AppsGroup + "/" + AppsVersion,
+			"kind":       "Studio",
+			"metadata": map[string]any{
+				"name": "studio",
+			},
+		},
+	}
+	if _, err := dyn.Resource(StudiosGVR).Create(ctx, obj, metav1.CreateOptions{}); err != nil && !apierrors.IsAlreadyExists(err) {
+		return fmt.Errorf("create Studio %q: %w", "studio", err)
+	}
+	return nil
+}
+
 // CreateProject provisions a new simple-webapp project via apps studios/create-project
 // using verbcall.Do so creation waits up to 90s instead of hitting verbcall.Call's 30s limit.
 func CreateProject(ctx context.Context, dyn dynamic.Interface, cfg *rest.Config, name, displayName, description string) error {
 	studioName := "studio"
 	if list, err := dyn.Resource(StudiosGVR).List(ctx, metav1.ListOptions{}); err == nil && len(list.Items) > 0 {
 		studioName = list.Items[0].GetName()
+	} else if err := EnsureStudio(ctx, dyn); err != nil {
+		return err
 	}
 	input := map[string]any{
 		"name":           name,

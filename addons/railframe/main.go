@@ -92,7 +92,7 @@ func definition(db *database.DB, renderer render.Renderer) addon.Addon {
 				Addon: "agents",
 				Group: appsclient.AppsGroup,
 				Resources: []addon.UsedResource{
-					{Resource: "studios", Verbs: []string{"get", "list"}},
+					{Resource: "studios", Verbs: []string{"get", "list", "create"}},
 					{Resource: "studios/create-project", Verbs: []string{"create"}},
 					{Resource: "projects", Verbs: []string{"get", "list", "watch", "create", "update", "patch"}},
 					{Resource: "projects/files", Verbs: []string{"get"}},
